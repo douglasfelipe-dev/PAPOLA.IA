@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Papoula.AI — Seu bichinho virtual | Grande lançamento em breve</title>
+<meta name="description" content="A Papoula.AI está em desenvolvimento: 47 personagens, motor original Open Bot Avatar dentro do app, conversa com IA e música na área de trabalho. Lançamento em breve!">
+<style>
+  :root{
+    --fundo:#07120c; --fundo2:#0b1d13; --painel:#10241a; --borda:#1f4d31;
+    --verde:#3ee877; --verde2:#7dffa0; --texto:#eafff1; --suave:#9fc7ab;
+    --amarelo:#ffc933; --rosa:#ff7ab6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--fundo);color:var(--texto);font-family:"Segoe UI",system-ui,Arial,sans-serif;overflow-x:hidden}
+  ::selection{background:var(--verde);color:#04140a}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+  /* ---------- fundo animado ---------- */
+  .blob{position:fixed;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none;z-index:0}
+  .blob.a{width:480px;height:480px;background:#14532d;top:-160px;left:-120px;animation:flutua 14s ease-in-out infinite}
+  .blob.b{width:420px;height:420px;background:#0f3d54;top:35%;right:-180px;animation:flutua 18s ease-in-out infinite reverse}
+  .blob.c{width:360px;height:360px;background:#4a1450;bottom:-140px;left:30%;animation:flutua 22s ease-in-out infinite}
+  @keyframes flutua{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(46px) scale(1.08)}}
+  main,header,footer{position:relative;z-index:1}
+
+  /* ---------- nav ---------- */
+  header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(7,18,12,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--borda)}
+  .nav{display:flex;align-items:center;gap:26px;padding:14px 22px;max-width:1120px;margin:0 auto}
+  .logo{font-weight:800;font-size:20px;letter-spacing:.5px}
+  .logo span{color:var(--verde)}
+  .nav nav{display:flex;gap:20px;margin-left:auto;font-size:15px}
+  .nav nav a{color:var(--suave);transition:color .2s, transform .2s}
+  .nav nav a:hover{color:var(--verde2);transform:translateY(-1px)}
+  @media(max-width:760px){.nav nav{display:none}}
+
+  /* ---------- botões ---------- */
+  .btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--borda);background:var(--painel);
+    color:var(--texto);padding:13px 24px;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer;
+    transition:transform .18s, box-shadow .18s, background .18s}
+  .btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 12px 30px rgba(62,232,119,.25);background:#173a26}
+  .btn:active{transform:translateY(0) scale(.98)}
+  .btn.principal{background:linear-gradient(120deg,#1db954,#3ee877);color:#04140a;border-color:transparent}
+  .btn.principal:hover{background:linear-gradient(120deg,#3ee877,#7dffa0)}
+  .btn[disabled]{opacity:.75;cursor:not-allowed}
+  .btn .tag{font-size:11px;background:#04140a;color:var(--amarelo);padding:3px 9px;border-radius:999px;font-weight:800;letter-spacing:.6px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:150px 0 70px;text-align:center}
+  .selo{display:inline-block;border:1px solid var(--borda);background:rgba(16,36,26,.8);color:var(--verde2);
+    padding:8px 18px;border-radius:999px;font-size:13px;font-weight:800;letter-spacing:2px;animation:pulsa 2.4s ease-in-out infinite}
+  @keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+  h1{font-size:clamp(44px,8vw,92px);line-height:1.02;margin:22px 0 14px;font-weight:900}
+  h1 .grad{background:linear-gradient(95deg,var(--verde2),var(--verde) 45%,var(--amarelo));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{max-width:680px;margin:0 auto;color:var(--suave);font-size:19px;line-height:1.6}
+  .hero-botoes{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+
+  /* relógio do lançamento */
+  .relogio{display:flex;gap:12px;justify-content:center;margin-top:38px;flex-wrap:wrap}
+  .relogio .caixa{background:var(--painel);border:1px solid var(--borda);border-radius:16px;min-width:92px;padding:14px 10px 10px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+  .relogio .num{font-size:34px;font-weight:900;color:var(--verde2);font-variant-numeric:tabular-nums}
+  .relogio .rot{font-size:11px;letter-spacing:2px;color:var(--suave);margin-top:2px}
+  .relogio-label{margin-top:16px;color:var(--suave);font-size:14px;letter-spacing:3px;text-transform:uppercase}
+
+  /* personagens flutuantes do hero */
+  .palco{position:relative;height:340px;margin-top:20px}
+  .palco img{position:absolute;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
+  .palco .hero-gato{width:270px;left:50%;bottom:8px;transform:translateX(-50%);animation:flutuaPet 3.2s ease-in-out infinite;z-index:3}
+  .palco .mini{width:120px;opacity:.95}
+  .palco .m1{left:6%;bottom:60px;animation:flutuaPet 4s ease-in-out infinite}
+  .palco .m2{right:7%;bottom:96px;animation:flutuaPet 3.6s ease-in-out infinite reverse}
+  .palco .m3{left:22%;bottom:150px;width:88px;animation:flutuaPet 5s ease-in-out infinite}
+  .palco .m4{right:23%;bottom:170px;width:82px;animation:flutuaPet 4.4s ease-in-out infinite reverse}
+  @keyframes flutuaPet{0%,100%{margin-bottom:0}50%{margin-bottom:16px}}
+  .sombra{position:absolute;left:50%;bottom:0;width:230px;height:22px;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%);transform:translateX(-50%)}
+  @media(max-width:760px){.palco .m3,.palco .m4{display:none}.palco .hero-gato{width:210px}}
+
+  /* construindo (carregando infinito) */
+  .construindo{max-width:640px;margin:6px auto 0;background:rgba(16,36,26,.85);border:1px solid var(--borda);border-radius:20px;padding:22px 26px}
+  .construindo .topo{display:flex;align-items:center;gap:14px;justify-content:center}
+  .construindo img{width:56px;animation:martela .5s ease-in-out infinite}
+  @keyframes martela{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-5px)}}
+  .construindo .frase{font-weight:800;color:var(--verde2);min-height:22px}
+  .barra{height:14px;border-radius:999px;background:#0a1a10;border:1px solid var(--borda);overflow:hidden;margin-top:14px;position:relative}
+  .barra .cheio{height:100%;width:38%;border-radius:999px;background:repeating-linear-gradient(45deg,var(--verde) 0 14px,#25c95e 14px 28px);
+    animation:corre 1.1s linear infinite}
+  @keyframes corre{from{background-position:0 0}to{background-position:40px 0}}
+  .construindo .pct{margin-top:8px;font-size:13px;color:var(--suave);font-variant-numeric:tabular-nums}
+
+  /* ---------- marquee ---------- */
+  .faixa{border-top:1px solid var(--borda);border-bottom:1px solid var(--borda);background:var(--fundo2);overflow:hidden;padding:14px 0;margin-top:30px}
+  .faixa .trilha{display:flex;gap:44px;white-space:nowrap;width:max-content;animation:marquee 26s linear infinite;font-weight:800;letter-spacing:1px;color:var(--verde2)}
+  .faixa .trilha span{display:flex;align-items:center;gap:44px}
+  .faixa .ponto{color:var(--amarelo)}
+  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ---------- seções / revelação no scroll ---------- */
+  section{padding:84px 0}
+  h2{font-size:clamp(30px,5vw,46px);text-align:center;font-weight:900}
+  h2 .grad{background:linear-gradient(95deg,var(--verde2),var(--amarelo));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{text-align:center;color:var(--suave);max-width:640px;margin:14px auto 0;line-height:1.6;font-size:17px}
+  .revelar{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+  .revelar.visivel{opacity:1;transform:none}
+
+  /* ---------- galeria interativa ---------- */
+  .abas{display:flex;gap:10px;justify-content:center;margin:34px 0 22px;flex-wrap:wrap}
+  .aba{padding:10px 22px;border-radius:999px;border:1px solid var(--borda);background:var(--painel);color:var(--suave);
+    font-weight:800;cursor:pointer;transition:all .2s}
+  .aba:hover{transform:translateY(-2px);color:var(--texto)}
+  .aba.ativa{background:var(--verde);color:#04140a;border-color:transparent}
+  .galeria{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:start}
+  @media(max-width:860px){.galeria{grid-template-columns:1fr}}
+  .vitrine{background:radial-gradient(420px 300px at 50% 30%,#17402a,var(--painel));border:1px solid var(--borda);
+    border-radius:26px;padding:28px;text-align:center;perspective:800px;min-height:380px}
+  .vitrine img.grande{width:min(290px,80%);transition:opacity .25s,transform .25s;filter:drop-shadow(0 20px 26px rgba(0,0,0,.5))}
+  .vitrine img.grande.trocando{opacity:0;transform:scale(.92) rotate(-2deg)}
+  .vitrine h3{font-size:26px;margin-top:14px}
+  .vitrine p{color:var(--suave);line-height:1.55;margin-top:8px;min-height:48px}
+  .humor{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+  .humor button{border:1px solid var(--borda);background:#0b1d13;color:var(--suave);border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;transition:all .18s}
+  .humor button:hover{transform:translateY(-2px);color:var(--texto)}
+  .humor button.on{background:var(--amarelo);color:#241a00;border-color:transparent}
+  .miniaturas{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
+  .miniaturas figure{background:var(--painel);border:1px solid var(--borda);border-radius:18px;padding:12px 8px 10px;text-align:center;
+    cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+  .miniaturas figure:hover{transform:translateY(-4px) rotate(-1deg);border-color:var(--verde)}
+  .miniaturas figure.sel{border-color:var(--verde);box-shadow:0 0 0 2px var(--verde) inset}
+  .miniaturas img{width:76px;height:76px;object-fit:contain;pointer-events:none}
+  .miniaturas figcaption{font-size:13px;font-weight:700;margin-top:6px;color:var(--suave)}
+  figure.sel figcaption{color:var(--verde2)}
+
+  /* ---------- recursos ---------- */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:40px}
+  .card{background:var(--painel);border:1px solid var(--borda);border-radius:20px;padding:26px;transition:transform .2s,border-color .2s}
+  .card:hover{transform:translateY(-6px);border-color:var(--verde)}
+  .card .ico{width:48px;height:48px;border-radius:14px;background:#0b1d13;border:1px solid var(--borda);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .card .ico svg{width:26px;height:26px}
+  .card h3{font-size:19px;margin-bottom:8px}
+  .card p{color:var(--suave);line-height:1.55;font-size:15px}
+
+  /* ---------- desenvolvimento ---------- */
+  .dev{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:40px;align-items:start}
+  @media(max-width:860px){.dev{grid-template-columns:1fr}}
+  .painel{background:var(--painel);border:1px solid var(--borda);border-radius:22px;padding:28px}
+  .painel h3{font-size:21px;margin-bottom:18px}
+  .item-barra{margin-bottom:20px}
+  .item-barra .linha{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}
+  .item-barra .linha b{color:var(--verde2)}
+  .trilho{height:12px;border-radius:999px;background:#0a1a10;border:1px solid var(--borda);overflow:hidden}
+  .trilho .fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--verde),var(--amarelo));transition:width 1.4s ease}
+  .spinner{width:64px;height:64px;border-radius:50%;border:6px solid var(--borda);border-top-color:var(--verde);animation:gira 1s linear infinite;margin:0 auto}
+  @keyframes gira{to{transform:rotate(360deg)}}
+  .dev .construindo{margin-top:18px}
+
+  /* ---------- faq ---------- */
+  .faq{max-width:760px;margin:36px auto 0;display:flex;flex-direction:column;gap:12px}
+  .pergunta{background:var(--painel);border:1px solid var(--borda);border-radius:16px;overflow:hidden}
+  .pergunta button{width:100%;background:none;border:none;color:var(--texto);text-align:left;padding:18px 22px;
+    font-size:16px;font-weight:800;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px}
+  .pergunta button .seta{transition:transform .3s;color:var(--verde)}
+  .pergunta.aberta button .seta{transform:rotate(180deg)}
+  .pergunta .resp{max-height:0;overflow:hidden;transition:max-height .35s ease}
+  .pergunta .resp p{padding:0 22px 20px;color:var(--suave);line-height:1.6}
+  .pergunta.aberta .resp{max-height:220px}
+
+  /* ---------- modal / toast ---------- */
+  .fundo-modal{position:fixed;inset:0;background:rgba(3,10,6,.72);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+  .fundo-modal.aberto{display:flex}
+  .modal{background:var(--painel);border:1px solid var(--borda);border-radius:24px;padding:34px;max-width:440px;width:100%;text-align:center;
+    animation:pop .3s ease}
+  @keyframes pop{from{transform:scale(.9) translateY(14px);opacity:0}to{transform:none;opacity:1}}
+  .modal h3{font-size:24px;margin-bottom:10px}
+  .modal p{color:var(--suave);line-height:1.55;margin-bottom:18px}
+  .modal input{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--borda);background:#0b1d13;color:var(--texto);font-size:16px;margin-bottom:14px}
+  .modal input:focus{outline:2px solid var(--verde)}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:#173a26;border:1px solid var(--verde);
+    color:var(--texto);padding:14px 24px;border-radius:999px;font-weight:800;z-index:120;transition:transform .4s cubic-bezier(.2,1.4,.4,1);
+    box-shadow:0 16px 40px rgba(0,0,0,.5);max-width:90vw;text-align:center}
+  .toast.mostra{transform:translate(-50%,0)}
+
+  footer{border-top:1px solid var(--borda);background:var(--fundo2);padding:44px 0 34px;text-align:center;color:var(--suave)}
+  footer .logo{color:var(--texto);font-size:22px;margin-bottom:10px}
+  footer p{font-size:14px;line-height:1.7}
+</style>
+<noscript><style>.revelar{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+<div class="blob a"></div><div class="blob b"></div><div class="blob c"></div>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#topo">Papoula<span>.AI</span></a>
+    <nav>
+      <a href="#personagens">Personagens</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#desenvolvimento">Desenvolvimento</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="btn principal" data-aviso style="padding:10px 18px;font-size:14px">Avise-me</button>
+  </div>
+</header>
+
+<main id="topo">
+  <!-- ================= HERO ================= -->
+  <div class="hero wrap">
+    <span class="selo">GRANDE LANÇAMENTO</span>
+    <h1>Papoula<span class="grad">.AI</span><br>seu bichinho virtual</h1>
+    <p class="lead">Um companheirinho que vive na sua área de trabalho: anda, pula, conversa,
+      ouve música com você e troca de corpo com 47 personagens — incluindo os 23 originais
+      do Open Bot Avatar rodando com o motor deles, dentro do app.</p>
+
+    <div class="hero-botoes">
+      <button class="btn principal" data-download>Baixar para Windows <span class="tag">EM BREVE</span></button>
+      <a class="btn" href="#personagens">Conhecer os personagens</a>
+    </div>
+
+    <div class="relogio-label">Lançamento em</div>
+    <div class="relogio" id="relogio">
+      <div class="caixa"><div class="num" id="r-dias">--</div><div class="rot">DIAS</div></div>
+      <div class="caixa"><div class="num" id="r-horas">--</div><div class="rot">HORAS</div></div>
+      <div class="caixa"><div class="num" id="r-min">--</div><div class="rot">MIN</div></div>
+      <div class="caixa"><div class="num" id="r-seg">--</div><div class="rot">SEG</div></div>
+    </div>
+
+    <div class="palco">
+      <img class="mini m1" src="imagens/orig-star.png" alt="Personagem estrela original do Open Bot Avatar">
+      <img class="mini m2" src="imagens/orig-ghost.png" alt="Personagem fantasma original do Open Bot Avatar">
+      <img class="mini m3" src="imagens/adaptado-coelho.png" alt="Personagem coelho adaptado da Papoula">
+      <img class="mini m4" src="imagens/orig-cloud.png" alt="Personagem nuvem original do Open Bot Avatar">
+      <img class="hero-gato" src="imagens/orig-cat.png" alt="Gato original do Open Bot Avatar">
+      <div class="sombra"></div>
+    </div>
+
+    <div class="construindo">
+      <div class="topo">
+        <img src="imagens/orig-cat.png" alt="Gato construindo a Papoula.AI">
+        <div class="frase" id="frase-construindo">Construindo sua Papoula.AI...</div>
+      </div>
+      <div class="barra"><div class="cheio"></div></div>
+      <div class="pct" id="pct-construindo">Preparando tudo · 0%</div>
+    </div>
+  </div>
+
+  <div class="faixa" aria-hidden="true">
+    <div class="trilha">
+      <span>47 PERSONAGENS <i class="ponto">•</i> 23 ORIGINAIS COM MOTOR REAL <i class="ponto">•</i> CONVERSA COM IA <i class="ponto">•</i> MÚSICA NO CANTINHO <i class="ponto">•</i> OLHAR QUE SEGUE O CURSOR <i class="ponto">•</i> LEVE E DIVERTIDO <i class="ponto">•</i></span>
+      <span>47 PERSONAGENS <i class="ponto">•</i> 23 ORIGINAIS COM MOTOR REAL <i class="ponto">•</i> CONVERSA COM IA <i class="ponto">•</i> MÚSICA NO CANTINHO <i class="ponto">•</i> OLHAR QUE SEGUE O CURSOR <i class="ponto">•</i> LEVE E DIVERTIDO <i class="ponto">•</i></span>
+    </div>
+  </div>
+
+  <!-- ================= PERSONAGENS ================= -->
+  <section id="personagens" class="wrap">
+    <h2 class="revelar">Escolha seu <span class="grad">bichinho</span></h2>
+    <p class="sub revelar">Duas famílias na mesma casa: os <b>adaptados</b> (olhos e boca do Papoula,
+      roupas e acessórios do Armário) e os <b>23 originais do Open Bot Avatar</b> — aparência,
+      pelagem e animações deles mesmos, rodando com o motor original dentro do app.
+      Clica em um personagem para ver de perto:</p>
+
+    <div class="abas revelar">
+      <button class="aba ativa" data-grupo="originais">Originais Open Bot Avatar</button>
+      <button class="aba" data-grupo="adaptados">Adaptados Papoula</button>
+    </div>
+
+    <div class="galeria revelar">
+      <div class="vitrine" id="vitrine">
+        <img class="grande" id="vitrine-img" src="imagens/orig-cat.png" alt="Personagem em destaque">
+        <h3 id="vitrine-nome">Gato Fofinho</h3>
+        <p id="vitrine-desc">Original do Open Bot Avatar: pelagem volumétrica, olhinhos que seguem
+          o cursor e piscadas do próprio motor.</p>
+        <div class="humor">
+          <button class="on" data-humor="normal">Normal</button>
+          <button data-humor="feliz">Feliz</button>
+          <button data-humor="pular">Pular</button>
+        </div>
+      </div>
+      <div class="miniaturas" id="miniaturas"></div>
+    </div>
+  </section>
+
+  <!-- ================= RECURSOS ================= -->
+  <section id="recursos" class="wrap" style="padding-top:10px">
+    <h2 class="revelar">Tudo junto, <span class="grad">num bichinho só</span></h2>
+    <p class="sub revelar">O Papoula continua sendo o aplicativo principal — inteligência,
+      física e interações — com o motor original dos personagens cuidando da vida deles.</p>
+    <div class="cards">
+      <div class="card revelar">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3ee877" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg></div>
+        <h3>Conversa com IA</h3><p>Painel de conversa persistente com personalidade própria, modos local e online (incluindo Gemini) e leitura de PDFs.</p>
+      </div>
+      <div class="card revelar">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3ee877" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+        <h3>Música no Cantinho</h3><p>Playlist do YouTube com streaming contínuo, mini player flutuante — e dá para pedir “toca essa música” direto no chat.</p>
+      </div>
+      <div class="card revelar">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3ee877" stroke-width="2"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 14.4 7.2 16.9l.9-5.4L4.2 7.7l5.4-.8z"/></svg></div>
+        <h3>47 personagens</h3><p>23 adaptados com roupas e ajuste fino de olhos/boca e 23 originais com o motor deles — troca em tempo real no Armário.</p>
+      </div>
+      <div class="card revelar">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3ee877" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></div>
+        <h3>Física de verdade</h3><p>Anda, pula, é agarrado, arremessado e pousa nas janelas — respeitando os limites dos monitores e a barra de tarefas.</p>
+      </div>
+      <div class="card revelar">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3ee877" stroke-width="2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>Olhar vivo</h3><p>Nos originais, os olhos acompanham o cursor com o sistema de olhar deles; nos adaptados, as 37 expressões do Papoula.</p>
+      </div>
+      <div class="card revelar">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#3ee877" stroke-width="2"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg></div>
+        <h3>Leve no dia a dia</h3><p>Sem personagem original selecionado, nada de engine extra rodando: o Papoula normal continua leve e fluido como sempre.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DESENVOLVIMENTO ================= -->
+  <section id="desenvolvimento" class="wrap" style="padding-top:10px">
+    <h2 class="revelar">Em <span class="grad">desenvolvimento</span></h2>
+    <p class="sub revelar">O exe e o portátil ainda estão em construção — o gato está martelando
+      sem parar. Quando estiver pronto, os botões desta página ganham vida.</p>
+    <div class="dev">
+      <div class="painel revelar">
+        <h3>Progresso do lançamento</h3>
+        <div class="item-barra"><div class="linha"><span>Personagens e motores</span><b data-pct="95">0%</b></div><div class="trilho"><div class="fill" data-fill="95"></div></div></div>
+        <div class="item-barra"><div class="linha"><span>Instalador Windows</span><b data-pct="90">0%</b></div><div class="trilho"><div class="fill" data-fill="90"></div></div></div>
+        <div class="item-barra"><div class="linha"><span>Versão portátil</span><b data-pct="88">0%</b></div><div class="trilho"><div class="fill" data-fill="88"></div></div></div>
+        <div class="item-barra"><div class="linha"><span>Testes de bancada</span><b data-pct="100">0%</b></div><div class="trilho"><div class="fill" data-fill="100"></div></div></div>
+        <div class="item-barra"><div class="linha"><span>Downloads públicos</span><b data-pct="0">aguardando</b></div><div class="trilho"><div class="fill" data-fill="0"></div></div></div>
+      </div>
+      <div class="painel revelar" style="text-align:center">
+        <div class="spinner"></div>
+        <h3 style="margin-top:18px">Carregando o lançamento...</h3>
+        <p style="color:var(--suave);line-height:1.6">Imagens reais dos personagens, rodando no motor
+          original deles dentro do Papoula — é isso que você vai baixar em breve.</p>
+        <img src="imagens/motor-no-exe.png" alt="Personagem original rodando dentro do Papoula" style="width:min(240px,80%);margin-top:16px;border-radius:16px;border:1px solid var(--borda)">
+        <div style="margin-top:20px"><button class="btn principal" data-aviso>Quero ser avisado do lançamento</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section id="faq" class="wrap" style="padding-top:10px">
+    <h2 class="revelar">Perguntas <span class="grad">frequentes</span></h2>
+    <div class="faq revelar">
+      <div class="pergunta"><button>Quando posso baixar?<span class="seta">▾</span></button>
+        <div class="resp"><p>O instalador e o portátil estão em desenvolvimento e serão liberados no grande lançamento — o relógio no topo desta página mostra a contagem. Os botões de download ficam desativados até lá, sem pegadinha.</p></div></div>
+      <div class="pergunta"><button>Os personagens originais são imagens paradas?<span class="seta">▾</span></button>
+        <div class="resp"><p>Não. Os 23 originais rodam com o motor do Open Bot Avatar incorporado ao Papoula: olhar que segue o cursor, piscadas, respiração, turnos do corpo e mudanças de humor são do motor deles, ao vivo na janela do pet.</p></div></div>
+      <div class="pergunta"><button>Posso personalizar olhos e boca?<span class="seta">▾</span></button>
+        <div class="resp"><p>Sim — nos personagens adaptados e no Papoula original há uma aba no Armário com sliders de tamanho e posição de olhos e boca. Os originais são exibidos exatamente como vieram, sem serem deformados por esses ajustes.</p></div></div>
+      <div class="pergunta"><button>Precisa instalar algo a mais?<span class="seta">▾</span></button>
+        <div class="resp"><p>Não. O instalador leva tudo junto (só para o seu usuário, sem pedir administrador). A conversa online com Gemini é opcional e usa a sua própria chave, que nunca é salva pelo app.</p></div></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">Papoula<span style="color:var(--verde)">.AI</span></div>
+    <p>Seu bichinho virtual inteligente — em desenvolvimento.<br>
+    Grande lançamento em breve. Nenhum download disponível ainda.</p>
+    <p style="margin-top:14px;font-size:12px;opacity:.7">Personagens originais: projeto Open Bot Avatar (Dominik Scholz), incorporado ao Papoula.AI.</p>
+  </div>
+</footer>
+
+<!-- modal aviso -->
+<div class="fundo-modal" id="fundo-modal">
+  <div class="modal">
+    <h3>Avise-me no lançamento</h3>
+    <p>Deixa seu e-mail e a gente chama quando o exe e o portátil estiverem prontos para baixar.</p>
+    <form id="form-aviso">
+      <input type="email" id="email-aviso" placeholder="seu@email.com" required>
+      <button class="btn principal" type="submit" style="width:100%;justify-content:center">Quero ser avisado</button>
+    </form>
+    <p id="aviso-ok" style="display:none;color:var(--verde2);margin-top:16px;margin-bottom:0">Prontinho! Te avisamos no lançamento.</p>
+    <button class="btn" id="fechar-modal" style="margin-top:16px">Fechar</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ---------- relógio do lançamento (sempre no futuro) ---------- */
+const alvo = Date.now() + 45 * 24 * 3600 * 1000;
+function pad(n){ return String(n).padStart(2,'0'); }
+function tickRelogio(){
+  let d = Math.max(0, alvo - Date.now());
+  const dias = Math.floor(d/86400000); d%=86400000;
+  const horas = Math.floor(d/3600000); d%=3600000;
+  const min = Math.floor(d/60000); d%=60000;
+  const seg = Math.floor(d/1000);
+  document.getElementById('r-dias').textContent = pad(dias);
+  document.getElementById('r-horas').textContent = pad(horas);
+  document.getElementById('r-min').textContent = pad(min);
+  document.getElementById('r-seg').textContent = pad(seg);
+}
+tickRelogio(); setInterval(tickRelogio, 1000);
+
+/* ---------- construindo... (carregando infinito) ---------- */
+const frases = [
+  "Construindo sua Papoula.AI...",
+  "Amaciando os bichinhos...",
+  "Enrolando a pelagem...",
+  "Ajustando os olhinhos...",
+  "Embalando o instalador...",
+  "Quase lá, não sai daí..."
+];
+let pct = 0, fi = 0;
+setInterval(() => {
+  pct += Math.random() * 9 + 2;
+  if (pct >= 100){ pct = 0; fi = (fi + 1) % frases.length; }
+  document.getElementById('pct-construindo').textContent =
+    frases[fi] === document.getElementById('frase-construindo').textContent
+      ? frases[fi] + " · " + Math.floor(pct) + "%"
+      : frases[fi] + " · " + Math.floor(pct) + "%";
+  document.getElementById('frase-construindo').textContent = frases[fi];
+}, 420);
+
+/* ---------- toast ---------- */
+const toast = document.getElementById('toast');
+let toastTimer = null;
+function mostrarToast(msg){
+  toast.textContent = msg;
+  toast.classList.add('mostra');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('mostra'), 3400);
+}
+document.querySelectorAll('[data-download]').forEach(b => {
+  b.addEventListener('click', () => mostrarToast('O exe e o portátil ainda estão em desenvolvimento — lançamento em breve!'));
+});
+
+/* ---------- modal avise-me ---------- */
+const fundoModal = document.getElementById('fundo-modal');
+document.querySelectorAll('[data-aviso]').forEach(b =>
+  b.addEventListener('click', () => fundoModal.classList.add('aberto')));
+document.getElementById('fechar-modal').addEventListener('click', () => fundoModal.classList.remove('aberto'));
+fundoModal.addEventListener('click', e => { if (e.target === fundoModal) fundoModal.classList.remove('aberto'); });
+document.getElementById('form-aviso').addEventListener('submit', e => {
+  e.preventDefault();
+  document.getElementById('aviso-ok').style.display = 'block';
+  document.getElementById('email-aviso').value = '';
+  mostrarToast('Cadastro recebido! Te avisamos no lançamento.');
+  setTimeout(() => fundoModal.classList.remove('aberto'), 1400);
+});
+
+/* ---------- revelação ao rolar + barras ---------- */
+const io = new IntersectionObserver(entradas => {
+  entradas.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add('visivel');
+    en.target.querySelectorAll('.fill[data-fill]').forEach(barra => {
+      const alvoPct = parseInt(barra.dataset.fill, 10);
+      requestAnimationFrame(() => { barra.style.width = alvoPct + '%'; });
+      const rotulo = barra.closest('.item-barra')?.querySelector('[data-pct]');
+      if (rotulo && alvoPct > 0){
+        const ini = performance.now();
+        (function animaRotulo(t){
+          const p = Math.min(1, (t - ini) / 1400);
+          rotulo.textContent = Math.round(alvoPct * p) + '%';
+          if (p < 1) requestAnimationFrame(animaRotulo);
+        })(ini);
+      }
+    });
+    io.unobserve(en.target);
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.revelar, .dev .painel').forEach(el => io.observe(el));
+/* Rede de segurança: se o observador não disparar (capturas, navegadores
+   antigos), revela tudo depois de alguns segundos. */
+setTimeout(() => document.querySelectorAll('.revelar').forEach(el => el.classList.add('visivel')), 6000);
+
+/* ---------- parallax suave do hero ---------- */
+const palco = document.querySelector('.palco');
+if (palco){
+  const itens = palco.querySelectorAll('img');
+  window.addEventListener('mousemove', e => {
+    const dx = (e.clientX / window.innerWidth - .5), dy = (e.clientY / window.innerHeight - .5);
+    itens.forEach((el, i) => {
+      const f = (i + 1) * 4;
+      el.style.translate = (dx * f) + 'px ' + (dy * f) + 'px';
+    });
+  });
+}
+
+/* ---------- galeria interativa ---------- */
+const PERSONAGENS = {
+  originais: [
+    { nome:'Gato Fofinho', img:'imagens/orig-cat.png', feliz:'imagens/motor-feliz.png',
+      desc:'O clássico: pelagem dourada, olhinhos que seguem o cursor e piscadas do próprio motor.' },
+    { nome:'Fantasma', img:'imagens/orig-ghost.png',
+      desc:'Branquinho e redondinho, direto do Open Bot Avatar — com respiração e turnos naturais.' },
+    { nome:'Estrela', img:'imagens/orig-star.png',
+      desc:'A estrela mais fofa da galera, com o volume e a textura do material fluffy original.' },
+    { nome:'Nuvem', img:'imagens/orig-cloud.png',
+      desc:'Uma nuvem peludinha que olha para você onde quer que o cursor vá.' },
+    { nome:'Coelho', img:'imagens/orig-bunny.png',
+      desc:'Orelhas longas, olhar atento e o charme do motor original.' },
+    { nome:'Foguete', img:'imagens/orig-rocket.png',
+      desc:'Pronto para decolar (e para ser arremessado com a física do Papoula).' },
+    { nome:'Bruxinha', img:'imagens/orig-witch-hat.png',
+      desc:'Chapéu pontudo e pelagem completa, do jeitinho que veio do projeto original.' },
+  ],
+  adaptados: [
+    { nome:'Gato Papoula', img:'imagens/adaptado-gato.png',
+      desc:'O bichinho adaptado: corpo 3D com os olhos, a boca e as 37 expressões do Papoula.' },
+    { nome:'Coelho Papoula', img:'imagens/adaptado-coelho.png',
+      desc:'Mesma família adaptada, com roupas e acessórios do Armário ancorados no corpo.' },
+    { nome:'Fantasma Papoula', img:'imagens/adaptado-fantasma.png',
+      desc:'Adaptado com ajuste fino de olhos e boca pelos sliders do Armário.' },
+  ]
+};
+const vitrineImg = document.getElementById('vitrine-img');
+const vitrineNome = document.getElementById('vitrine-nome');
+const vitrineDesc = document.getElementById('vitrine-desc');
+const miniaturas = document.getElementById('miniaturas');
+let atual = { grupo:'originais', idx:0, humor:'normal' };
+
+function aplicarHumor(personagem){
+  if (atual.humor === 'feliz' && personagem.feliz){
+    vitrineImg.src = personagem.feliz;
+    vitrineImg.style.animation = '';
+  } else if (atual.humor === 'pular'){
+    vitrineImg.style.animation = 'pula .55s ease-in-out infinite';
+  } else {
+    vitrineImg.src = personagem.img;
+    vitrineImg.style.animation = '';
+  }
+}
+const estiloPula = document.createElement('style');
+estiloPula.textContent = '@keyframes pula{0%,100%{transform:translateY(0)}50%{transform:translateY(-26px) rotate(-2deg)}}';
+document.head.appendChild(estiloPula);
+
+function selecionar(grupo, idx){
+  atual.grupo = grupo; atual.idx = idx;
+  const p = PERSONAGENS[grupo][idx];
+  vitrineImg.classList.add('trocando');
+  setTimeout(() => {
+    vitrineImg.src = p.img;
+    aplicarHumor(p);
+    vitrineNome.textContent = p.nome;
+    vitrineDesc.textContent = p.desc;
+    vitrineImg.classList.remove('trocando');
+  }, 180);
+  miniaturas.querySelectorAll('figure').forEach((f, i) => f.classList.toggle('sel', i === idx));
+}
+function montarMiniaturas(grupo){
+  miniaturas.innerHTML = '';
+  PERSONAGENS[grupo].forEach((p, i) => {
+    const fig = document.createElement('figure');
+    fig.innerHTML = '<img src="' + p.img + '" alt="' + p.nome + '"><figcaption>' + p.nome + '</figcaption>';
+    if (i === atual.idx) fig.classList.add('sel');
+    fig.addEventListener('click', () => selecionar(grupo, i));
+    miniaturas.appendChild(fig);
+  });
+}
+document.querySelectorAll('.aba').forEach(aba => {
+  aba.addEventListener('click', () => {
+    document.querySelectorAll('.aba').forEach(a => a.classList.remove('ativa'));
+    aba.classList.add('ativa');
+    montarMiniaturas(aba.dataset.grupo);
+    selecionar(aba.dataset.grupo, 0);
+  });
+});
+document.querySelectorAll('.humor button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.humor button').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    atual.humor = btn.dataset.humor;
+    aplicarHumor(PERSONAGENS[atual.grupo][atual.idx]);
+  });
+});
+/* leve tilt 3D na vitrine */
+const vitrine = document.getElementById('vitrine');
+vitrine.addEventListener('mousemove', e => {
+  const r = vitrine.getBoundingClientRect();
+  const dx = (e.clientX - r.left) / r.width - .5;
+  const dy = (e.clientY - r.top) / r.height - .5;
+  vitrineImg.style.transform = 'rotateY(' + (dx * 14) + 'deg) rotateX(' + (-dy * 10) + 'deg)';
+});
+vitrine.addEventListener('mouseleave', () => { vitrineImg.style.transform = ''; });
+montarMiniaturas('originais');
+
+/* ---------- faq acordeão ---------- */
+document.querySelectorAll('.pergunta button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const aberta = item.classList.contains('aberta');
+    document.querySelectorAll('.pergunta.aberta').forEach(i => i.classList.remove('aberta'));
+    if (!aberta) item.classList.add('aberta');
+  });
+});
+</script>
+</body>
+</html>
